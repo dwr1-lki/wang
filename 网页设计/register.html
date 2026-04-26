@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#165DFF">
+    <title>注册 - PhotoMaster</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</head>
+<body class="font-inter bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-6 rounded-xl shadow-lg w-full mx-4 max-w-sm">
+        <div class="text-center mb-6">
+            <div class="w-14 h-14 rounded-lg bg-primary flex items-center justify-center mx-auto mb-4">
+                <i class="fa fa-paint-brush text-white text-2xl"></i>
+            </div>
+            <h2 class="text-xl font-bold">注册</h2>
+            <p class="text-gray-500 text-sm">创建新账号</p>
+        </div>
+        
+        <form id="register-form">
+            <div class="mb-4">
+                <label for="username" class="block text-gray-700 font-medium text-sm mb-2">用户名</label>
+                <input type="text" id="username" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入用户名" required>
+            </div>
+            <div class="mb-4">
+                <label for="email" class="block text-gray-700 font-medium text-sm mb-2">电子邮箱</label>
+                <input type="email" id="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入电子邮箱" required>
+            </div>
+            <div class="mb-6">
+                <label for="password" class="block text-gray-700 font-medium text-sm mb-2">密码</label>
+                <input type="password" id="password" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入密码" required>
+            </div>
+            <button type="submit" class="w-full py-3 bg-primary text-white rounded-lg font-medium">注册</button>
+        </form>
+        
+        <p class="text-center mt-4">
+            已有账号？<a href="login.html" class="text-primary font-medium">立即登录</a>
+        </p>
+        
+        <div class="mt-6 text-center">
+            <a href="index (1).html" class="text-gray-500 text-sm">返回首页</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const registerForm = document.getElementById('register-form');
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('注册成功！请登录。');
+                window.location.href = 'login.html';
+            });
+        });
+    </script>
+</body>
+</html>

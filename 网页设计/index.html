@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#165DFF">
+    <title>PhotoMaster - PS在线课程</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#FF7D00',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .btn-gradient {
+                background: linear-gradient(135deg, #165DFF 0%, #0E42B8 100%);
+            }
+            .title-gradient {
+                background: linear-gradient(135deg, #165DFF 0%, #0E42B8 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+        }
+    </style>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-inter bg-light text-dark antialiased min-h-screen">
+    <header id="navbar" class="fixed w-full z-50 bg-white/95 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2">
+                <div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
+                    <i class="fa fa-paint-brush text-white text-lg"></i>
+                </div>
+                <span class="text-lg font-bold text-dark">PhotoMaster</span>
+            </a>
+            
+            <nav class="hidden">
+                <a href="#home" class="text-dark">首页</a>
+                <a href="#courses" class="text-dark">课程</a>
+                <a href="#teachers" class="text-dark">讲师</a>
+            </nav>
+            
+            <div class="flex items-center space-x-3">
+                <a href="login.html" class="text-sm text-gray-600">登录</a>
+                <a href="register.html" class="px-4 py-1.5 bg-secondary text-white text-sm rounded-full">注册</a>
+                
+                <button id="menu-toggle" class="text-dark text-xl">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="#home" class="py-2 text-dark">首页</a>
+                <a href="#courses" class="py-2 text-dark">课程</a>
+                <a href="#teachers" class="py-2 text-dark">讲师</a>
+                <a href="#testimonials" class="py-2 text-dark">学员评价</a>
+                <a href="#contact" class="py-2 text-dark">联系我们</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="relative min-h-screen flex items-center bg-gradient-to-br from-primary to-dark pt-16">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-64 h-64 bg-secondary/20 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-32 -left-16 w-64 h-64 bg-primary/20 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 py-8 relative z-10">
+            <div class="text-center text-white">
+                <span class="inline-block px-4 py-1.5 bg-white/10 rounded-full text-sm mb-4">专业认证课程</span>
+                <h1 class="text-3xl md:text-4xl font-bold mb-4 leading-tight">
+                    掌握<span class="text-secondary">Photoshop</span><br>开启创意设计之旅
+                </h1>
+                <p class="text-white/80 mb-6">从零基础到专业设计师，系统化课程助你快速突破</p>
+                
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <a href="#courses" class="btn-gradient px-6 py-3 rounded-full text-white font-medium">
+                        探索课程
+                    </a>
+                    <a href="#" class="px-6 py-3 bg-white/10 rounded-full text-white font-medium border border-white/20">
+                        免费试学
+                    </a>
+                </div>
+                
+                <div class="flex items-center justify-center space-x-6 mt-8">
+                    <div class="flex -space-x-2">
+                        <img src="https://picsum.photos/id/1001/100" alt="学员头像" class="w-9 h-9 rounded-full border-2 border-white">
+                        <img src="https://picsum.photos/id/1002/100" alt="学员头像" class="w-9 h-9 rounded-full border-2 border-white">
+                        <img src="https://picsum.photos/id/1003/100" alt="学员头像" class="w-9 h-9 rounded-full border-2 border-white">
+                        <div class="w-9 h-9 rounded-full border-2 border-white bg-primary flex items-center justify-center text-xs">+2k</div>
+                    </div>
+                    <div class="text-left">
+                        <div class="flex">
+                            <i class="fa fa-star text-yellow-400"></i>
+                            <i class="fa fa-star text-yellow-400"></i>
+                            <i class="fa fa-star text-yellow-400"></i>
+                            <i class="fa fa-star text-yellow-400"></i>
+                            <i class="fa fa-star-half-o text-yellow-400"></i>
+                        </div>
+                        <p class="text-xs text-white/70">4.8/5 · 2000+评价</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8">
+                <div class="relative rounded-xl overflow-hidden mx-auto max-w-sm">
+                    <img src="https://picsum.photos/id/1/600/400" alt="课程封面" class="w-full">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                        <div>
+                            <span class="px-2 py-0.5 bg-secondary rounded-full text-xs">热门课程</span>
+                            <h3 class="text-white font-bold mt-2">PS从入门到精通</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120">
+                <path fill="#F8FAFC" fill-opacity="1" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <section class="py-8 bg-light">
+        <div class="container mx-auto px-4">
+            <p class="text-center text-gray-500 text-sm mb-6">行业领先企业信任</p>
+            <div class="grid grid-cols-3 gap-4">
+                <img src="https://picsum.photos/id/101/200/80" alt="品牌" class="h-6 opacity-60 mx-auto">
+                <img src="https://picsum.photos/id/102/200/80" alt="品牌" class="h-6 opacity-60 mx-auto">
+                <img src="https://picsum.photos/id/103/200/80" alt="品牌" class="h-6 opacity-60 mx-auto">
+                <img src="https://picsum.photos/id/104/200/80" alt="品牌" class="h-6 opacity-60 mx-auto">
+                <img src="https://picsum.photos/id/105/200/80" alt="品牌" class="h-6 opacity-60 mx-auto">
+                <img src="https://picsum.photos/id/106/200/80" alt="品牌" class="h-6 opacity-60 mx-auto">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-10 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-8">
+                <span class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm mb-3">为什么选择我们</span>
+                <h2 class="text-xl font-bold mb-3">专业的PS学习平台</h2>
+                <p class="text-gray-600 text-sm">系统化学习路径，助你快速成长</p>
+            </div>
+            
+            <div class="grid gap-4">
+                <div class="bg-white rounded-xl p-5 shadow-sm">
+                    <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-3">
+                        <i class="fa fa-graduation-cap text-xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">专业课程体系</h3>
+                    <p class="text-gray-600 text-sm">从入门到精通，循序渐进的课程设计</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-5 shadow-sm">
+                    <div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary mb-3">
+                        <i class="fa fa-users text-xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">资深讲师团队</h3>
+                    <p class="text-gray-600 text-sm">多年设计经验的专业讲师一对一指导</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-5 shadow-sm">
+                    <div class="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center text-green-500 mb-3">
+                        <i class="fa fa-laptop text-xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">实战项目训练</h3>
+                    <p class="text-gray-600 text-sm">真实商业项目实操，积累实战经验</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" class="py-10 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-6">
+                <span class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm mb-3">精选课程</span>
+                <h2 class="text-xl font-bold mb-2">探索我们的热门课程</h2>
+                <p class="text-gray-600 text-sm">选择合适的课程，开启设计之旅</p>
+            </div>
+            
+            <div class="flex space-x-2 mb-6 overflow-x-auto pb-2">
+                <button class="px-4 py-1.5 bg-primary text-white rounded-full text-sm flex-shrink-0">全部</button>
+                <button class="px-4 py-1.5 bg-white text-gray-600 rounded-full text-sm flex-shrink-0">基础课程</button>
+                <button class="px-4 py-1.5 bg-white text-gray-600 rounded-full text-sm flex-shrink-0">进阶技巧</button>
+                <button class="px-4 py-1.5 bg-white text-gray-600 rounded-full text-sm flex-shrink-0">实战项目</button>
+            </div>
+            
+            <div class="grid gap-4">
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+                    <div class="relative">
+                        <img src="https://picsum.photos/id/2/600/400" alt="课程封面" class="w-full h-40 object-cover">
+                        <span class="absolute top-2 left-2 px-2 py-0.5 bg-primary text-white rounded-full text-xs">热门</span>
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 bg-white text-primary rounded-full text-xs">24小时</span>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center mb-2">
+                            <img src="https://picsum.photos/id/1005/100" alt="讲师" class="w-7 h-7 rounded-full mr-2">
+                            <span class="text-xs text-gray-600">李明 · 资深设计师</span>
+                        </div>
+                        <h3 class="font-bold mb-1">Photoshop基础入门到精通</h3>
+                        <p class="text-gray-600 text-xs mb-3">全面掌握Photoshop核心工具和功能</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400 text-xs">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half-o"></i>
+                                </div>
+                                <span class="text-xs text-gray-500 ml-1">4.8</span>
+                            </div>
+                            <span class="text-primary font-bold">¥299</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+                    <div class="relative">
+                        <img src="https://picsum.photos/id/3/600/400" alt="课程封面" class="w-full h-40 object-cover">
+                        <span class="absolute top-2 left-2 px-2 py-0.5 bg-secondary text-white rounded-full text-xs">新课</span>
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 bg-white text-primary rounded-full text-xs">36小时</span>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center mb-2">
+                            <img src="https://picsum.photos/id/1006/100" alt="讲师" class="w-7 h-7 rounded-full mr-2">
+                            <span class="text-xs text-gray-600">王芳 · UI设计专家</span>
+                        </div>
+                        <h3 class="font-bold mb-1">UI设计实战：PS高级技巧</h3>
+                        <p class="text-gray-600 text-xs mb-3">学习专业UI设计流程和高级技巧</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400 text-xs">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-o"></i>
+                                </div>
+                                <span class="text-xs text-gray-500 ml-1">4.2</span>
+                            </div>
+                            <span class="text-primary font-bold">¥399</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+                    <div class="relative">
+                        <img src="https://picsum.photos/id/4/600/400" alt="课程封面" class="w-full h-40 object-cover">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 bg-white text-primary rounded-full text-xs">20小时</span>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center mb-2">
+                            <img src="https://picsum.photos/id/1009/100" alt="讲师" class="w-7 h-7 rounded-full mr-2">
+                            <span class="text-xs text-gray-600">张伟 · 电商设计总监</span>
+                        </div>
+                        <h3 class="font-bold mb-1">电商修图实战：产品精修</h3>
+                        <p class="text-gray-600 text-xs mb-3">掌握电商产品精修和详情页设计</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400 text-xs">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </div>
+                                <span class="text-xs text-gray-500 ml-1">4.9</span>
+                            </div>
+                            <span class="text-primary font-bold">¥349</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-6">
+                <a href="courses_sale.html" class="inline-flex items-center px-6 py-2 border border-primary text-primary rounded-full text-sm">
+                    查看全部课程 <i class="fa fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="teachers" class="py-10 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-8">
+                <span class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm mb-3">专业讲师</span>
+                <h2 class="text-xl font-bold mb-2">行业资深设计师</h2>
+                <p class="text-gray-600 text-sm">带你快速成长</p>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+                    <img src="https://picsum.photos/id/1012/400/500" alt="讲师" class="w-full h-48 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold">李明</h3>
+                        <p class="text-primary text-sm">资深设计师</p>
+                        <p class="text-gray-600 text-xs mt-1">前阿里巴巴设计师</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+                    <img src="https://picsum.photos/id/1027/400/500" alt="讲师" class="w-full h-48 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold">王芳</h3>
+                        <p class="text-primary text-sm">UI设计专家</p>
+                        <p class="text-gray-600 text-xs mt-1">腾讯高级UI设计师</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+                    <img src="https://picsum.photos/id/1074/400/500" alt="讲师" class="w-full h-48 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold">张伟</h3>
+                        <p class="text-primary text-sm">电商设计专家</p>
+                        <p class="text-gray-600 text-xs mt-1">京东电商设计总监</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+                    <img src="https://picsum.photos/id/1062/400/500" alt="讲师" class="w-full h-48 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold">刘佳</h3>
+                        <p class="text-primary text-sm">平面设计专家</p>
+                        <p class="text-gray-600 text-xs mt-1">自由设计师</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-10 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-8">
+                <span class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm mb-3">学员评价</span>
+                <h2 class="text-xl font-bold mb-2">真实反馈</h2>
+                <p class="text-gray-600 text-sm">看看学员们怎么说</p>
+            </div>
+            
+            <div class="grid gap-4">
+                <div class="bg-white rounded-xl p-4 shadow-sm">
+                    <div class="flex text-yellow-400 mb-3">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">"课程内容非常系统全面，从零基础开始学习，现在已经能够独立完成设计项目。"</p>
+                    <div class="flex items-center">
+                        <img src="https://picsum.photos/id/1025/100" alt="学员" class="w-9 h-9 rounded-full mr-3">
+                        <div>
+                            <h4 class="font-bold text-sm">张小明</h4>
+                            <p class="text-gray-500 text-xs">UI设计师</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-4 shadow-sm">
+                    <div class="flex text-yellow-400 mb-3">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">"作为电商运营，学习PS后大大提升了工作效率，课程中的技巧非常实用。"</p>
+                    <div class="flex items-center">
+                        <img src="https://picsum.photos/id/1066/100" alt="学员" class="w-9 h-9 rounded-full mr-3">
+                        <div>
+                            <h4 class="font-bold text-sm">李娜</h4>
+                            <p class="text-gray-500 text-xs">电商运营</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-4 shadow-sm">
+                    <div class="flex text-yellow-400 mb-3">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">"通过系统学习，我成功转行成为UI设计师，课程不仅教软件操作，还讲解设计原理。"</p>
+                    <div class="flex items-center">
+                        <img src="https://picsum.photos/id/1074/100" alt="学员" class="w-9 h-9 rounded-full mr-3">
+                        <div>
+                            <h4 class="font-bold text-sm">王浩</h4>
+                            <p class="text-gray-500 text-xs">UI设计师</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-10 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-8">
+                <span class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm mb-3">联系我们</span>
+                <h2 class="text-xl font-bold mb-2">有问题？随时解答</h2>
+                <p class="text-gray-600 text-sm">通过以下方式联系我们</p>
+            </div>
+            
+            <div class="space-y-4 mb-8">
+                <div class="flex items-start">
+                    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary mr-3">
+                        <i class="fa fa-map-marker"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold">办公地址</h3>
+                        <p class="text-gray-600 text-sm">北京市朝阳区建国路88号</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start">
+                    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary mr-3">
+                        <i class="fa fa-phone"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold">联系电话</h3>
+                        <p class="text-gray-600 text-sm">400-123-4567</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start">
+                    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary mr-3">
+                        <i class="fa fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold">电子邮箱</h3>
+                        <p class="text-gray-600 text-sm">contact@photomaster.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-4 shadow-sm">
+                <h3 class="font-bold mb-4">发送消息</h3>
+                <form>
+                    <input type="text" placeholder="姓名" class="w-full px-4 py-2 rounded-lg border border-gray-300 mb-3">
+                    <input type="email" placeholder="电子邮箱" class="w-full px-4 py-2 rounded-lg border border-gray-300 mb-3">
+                    <input type="text" placeholder="主题" class="w-full px-4 py-2 rounded-lg border border-gray-300 mb-3">
+                    <textarea placeholder="消息内容" rows="3" class="w-full px-4 py-2 rounded-lg border border-gray-300 mb-4"></textarea>
+                    <button type="submit" class="btn-gradient w-full py-2.5 rounded-lg text-white font-medium">发送消息</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-10 bg-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-xl font-bold mb-3">获取最新课程资讯</h2>
+            <p class="text-white/80 text-sm mb-4">订阅邮件，及时获取最新课程信息</p>
+            
+            <form class="flex flex-col sm:flex-row gap-2 max-w-sm mx-auto">
+                <input type="email" placeholder="电子邮箱" class="flex-1 px-4 py-2.5 rounded-lg">
+                <button type="button" class="px-6 py-2.5 bg-secondary text-white rounded-lg" onclick="window.open('subscription_success.html', '_blank')">立即订阅</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center space-x-2 mb-4">
+                <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+                    <i class="fa fa-paint-brush text-white"></i>
+                </div>
+                <span class="font-bold">PhotoMaster</span>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-4 mb-6">
+                <div>
+                    <h3 class="font-bold text-sm mb-2">课程分类</h3>
+                    <ul class="space-y-1">
+                        <li><a href="#" class="text-gray-400 text-xs">PS基础入门</a></li>
+                        <li><a href="#" class="text-gray-400 text-xs">UI设计实战</a></li>
+                        <li><a href="#" class="text-gray-400 text-xs">电商修图</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-sm mb-2">关于我们</h3>
+                    <ul class="space-y-1">
+                        <li><a href="#" class="text-gray-400 text-xs">公司简介</a></li>
+                        <li><a href="#" class="text-gray-400 text-xs">讲师团队</a></li>
+                        <li><a href="#" class="text-gray-400 text-xs">学员故事</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold text-sm mb-2">帮助中心</h3>
+                    <ul class="space-y-1">
+                        <li><a href="#" class="text-gray-400 text-xs">常见问题</a></li>
+                        <li><a href="#" class="text-gray-400 text-xs">学习指南</a></li>
+                        <li><a href="#" class="text-gray-400 text-xs">联系我们</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="flex space-x-3 mb-4">
+                <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center">
+                    <i class="fa fa-weixin"></i>
+                </a>
+                <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center">
+                    <i class="fa fa-weibo"></i>
+                </a>
+                <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center">
+                    <i class="fa fa-qq"></i>
+                </a>
+            </div>
+            
+            <p class="text-gray-500 text-xs text-center">© 2023 PhotoMaster. 保留所有权利。</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="fixed bottom-4 right-4 w-10 h-10 rounded-full bg-primary text-white shadow-lg flex items-center justify-center">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.getElementById('navbar');
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const backToTop = document.getElementById('back-to-top');
+            
+            function toggleMenu() {
+                mobileMenu.classList.toggle('hidden');
+                if (mobileMenu.classList.contains('hidden')) {
+                    menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+                } else {
+                    menuToggle.innerHTML = '<i class="fa fa-times"></i>';
+                }
+            }
+            
+            function scrollToTop() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            
+            menuToggle.addEventListener('click', toggleMenu);
+            menuToggle.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                toggleMenu();
+            });
+            
+            backToTop.addEventListener('click', scrollToTop);
+            backToTop.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                scrollToTop();
+            });
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTop.style.display = 'flex';
+                } else {
+                    backToTop.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
